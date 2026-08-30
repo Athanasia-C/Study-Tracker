@@ -1,31 +1,33 @@
-print("===== STUDY TRACKER =====")
-
 import time
 
 start_time = None
 
-lesson = input("What are you studying? ")
+choice = input("Enter START: ").upper().strip()
 
-choice = input("What do you want to do? ").upper()
+if choice == "START":
+    start_time = time.time()
+    print("Study session started. The timer is running.")
 
-while True:
+    while True:
+        choice = input().upper().strip()
 
-    if choice == "START":
-        print(f"Starting {lesson}")
-        start_time = time.time()
-
-    elif choice == "STOP":
-        if start_time is None:
-            print("You need to start a study session first.")
-        else:
-            print("Stopping study session")
+        if choice == "STOP":
             end_time = time.time()
-            study_time = end_time - start_time
-            print(f"You studied for {study_time:.2f} seconds.")
-            start_time = None
+            study_time = int(end_time - start_time)
 
-    elif choice == "EXIT":
-        print("Goodbye!")
-        break
+            minutes = study_time // 60
+            seconds = study_time % 60
 
-    choice = input().upper()
+            print("Your session has ended.")
+            print(f"Study time: {minutes} minutes and {seconds} seconds")
+            print("Goodbye!")
+            break
+
+        elif choice == "START":
+            print("Session already started.")
+
+        else:
+            print("Invalid command.")
+
+else:
+    print("Invalid command.")
